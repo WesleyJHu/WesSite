@@ -536,6 +536,44 @@ form .btn2{
     margin-top: 1%;
 }
 
+/* Multiple positions at one company: a trunk line with a curved branch to each position */
+.positions{
+    --branch-y: 32px; /* where a branch meets the middle of the position's first line */
+    list-style: none;
+    margin-left: 10px;
+}
+
+.positions li{
+    position: relative;
+    padding: 20px 0 0 40px;
+}
+
+.positions li h3{
+    margin-top: 0;
+    line-height: 24px;
+}
+
+.positions li::before{
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 30px;
+    height: var(--branch-y);
+    border-left: 2px solid var(--theme2);
+    border-bottom: 2px solid var(--theme2);
+    border-bottom-left-radius: 14px;
+}
+
+.positions li:not(:last-child)::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-left: 2px solid var(--theme2);
+}
+
 .experience-col-2 > h2 > .underDevelopment{
     color: red;
 }
@@ -843,6 +881,11 @@ nav .fas{
     .experience-col-2, .experience-title{
         text-align: center;
         margin: 0 5%;
+    }
+    .positions{
+        width: fit-content;
+        margin: 0 auto;
+        text-align: left;
     }
     .youtube-link{
         translate: 20px 0;
